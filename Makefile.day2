@@ -1,0 +1,14 @@
+# Day 2 - Supply Chain Security
+.PHONY: keys sign verify
+KEY_DIR ?= cosign-keys
+PRIVATE_KEY ?= $(KEY_DIR)/cosign.key
+PUBLIC_KEY ?= $(KEY_DIR)/cosign.pub
+
+keys:
+	./scripts/cosign_generate_keys.sh $(KEY_DIR)
+
+sign:
+	./scripts/cosign_sign_image.sh $(IMAGE) $(PRIVATE_KEY)
+
+verify:
+	./scripts/cosign_verify_image.sh $(IMAGE) $(PUBLIC_KEY)
